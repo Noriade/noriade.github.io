@@ -1,11 +1,11 @@
 # Contributing
 
 ## Setup
-1. Install Node dependencies with `npm ci`.
+1. Use Node.js satisfying `package.json` engines (tested with 22.23.1); install dependencies with `npm ci --ignore-scripts`.
 2. Do not install Ruby gems: this checkout is a static export and has no Gemfile.
 
 ## Validation
-1. Run `npm test -- --runInBand`.
+1. Run `npm test`. After changing Bootstrap source, run `npm run build:bootstrap` first and commit both bundles.
 2. Validate the exported pages and metadata against the intended public paths.
 
 ## Content Changes

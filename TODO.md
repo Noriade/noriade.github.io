@@ -9,7 +9,7 @@
 
 ## Audit de cohérence — 2026-10-13
 - Le dépôt courant est un export statique legacy : aucun `Gemfile`, aucune source Jekyll et aucun binaire `bundle` ne sont disponibles ; `bundle _2.4.19_ exec jekyll build` n'a donc pas pu être exécuté.
-- `npm test -- --runInBand` passe 5/5.
+- Historical baseline: five contact tests passed under Jest; current command: `npm test`.
 - Les commits `727dfe8`, `14d16af`, `1c062b6`, `5f3913f` et `714254b` ajoutent Matomo (site ID 5) dans `js/analytics-consent.js`, derrière le consentement, avec invalidation du cache sur les 60 pages HTML. La collecte réelle reste à vérifier en production.
 - Le SEO reste partiel dans cet export : 60 fichiers HTML, 49 descriptions et 36 valeurs uniques ; plusieurs pages historiques ont encore des métadonnées dupliquées et des hreflang génériques. Les tâches Vikunja #18, #19 et #590 restent ouvertes.
 - Les contrôles `curl` vers `https://noriade.com/` et ses routes publiques ont été bloqués par la résolution DNS (HTTP 000) ; aucune conclusion de production n'est tirée de cet échec.
@@ -29,4 +29,4 @@
   jusqu’à la bascule ou à une correction publiée.
 - Les anciens scripts de contact ne sont plus chargés par les pages publiées ; ils
   restent conservés uniquement pour compatibilité legacy et couverts par
-  `test/contact_form.test.js` ; `npm test -- --runInBand` passe.
+  `test/contact_form.test.js`; current command: `npm test` (native Node.js runner).
