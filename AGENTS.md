@@ -1,27 +1,24 @@
 # AGENTS
 
 ## Purpose
-This repository contains the Noriade marketing website built with Jekyll.
+This repository contains the published static export of the Noriade marketing website.
 
 ## Stack
-- Jekyll `4.4.x`
-- Ruby via Bundler
-- Small Node/Jest test suite for contact form behavior
+- Static HTML, CSS and JavaScript; no Jekyll source or Gemfile in this checkout
+- Node.js built-in test runner with jsdom for contact forms and Bootstrap
 
 ## Working Rules
 - Prefer small, reviewable changes.
 - Keep paths compatible with `baseurl`.
 - Do not change an existing public URL without recording the old path and adding a redirect plan.
 - Preserve bilingual content consistency when editing FR and EN pages.
-- Use `bundle _2.4.19_ exec jekyll build` to validate site rendering.
-- Use `npm test -- --runInBand` to validate contact form behavior.
+- Use `npm test` to validate contact forms, exported assets and Bootstrap behavior.
+- Run `npm run build:bootstrap` after editing `js/bootstrap.js`; commit both bundles.
 
 ## Important Files
-- `_config.yml`: site settings, navigation, translations
-- `_includes/`: shared partials
-- `_pages/`: standalone pages
-- `_posts/`: blog posts
-- `_services/`: service detail pages
+- `index.html`, `en/index.html`: exported bilingual homepages
+- `js/bootstrap.js`, `js/bootstrap.min.js`: reviewed source and served bundle
+- `test/`: offline regression tests using the delivered jQuery
 - `mail/contact_me.php`: legacy contact backend kept only for non-static deployments
 
 ## Current Priorities
